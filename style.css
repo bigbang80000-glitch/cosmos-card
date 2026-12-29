@@ -5,8 +5,9 @@
 .space-bg:before{content:"";position:absolute;inset:-20% -50% 25%;background:radial-gradient(ellipse at 67% 22%,#298fa82c,transparent 39%),radial-gradient(ellipse at 27% 55%,#3250ac2c,transparent 40%),radial-gradient(ellipse at 75% 54%,#23405a60,transparent 49%);filter:blur(16px);transform:rotate(-23deg)}
 .space-bg canvas{position:absolute;inset:0;width:100%;height:100%}
 .header{width:100%;display:flex;justify-content:center;align-items:center;padding:0 0 9px}
-.logo{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff,#eaf4fc);width:192px;height:118px;border-radius:17px;box-shadow:0 4px 18px #00102055;border:1px solid #ffffffaa}
-.logo img{width:288px;height:288px;max-width:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+/* 공식 로고: 원본 WebP의 투명 배경을 유지. 크기는 아래 width/height로 조절. */
+.logo{position:relative;width:122px;height:82px;overflow:visible;background:none}
+.logo img{width:178px;height:178px;max-width:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 .85px #e4f7ff) drop-shadow(0 0 2px #a9d7f07a)}
 .hero{position:relative;width:100%;height:clamp(245px,39svh,343px);isolation:isolate;overflow:hidden;border-radius:26px;margin-bottom:7px}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,#07132222 82%,#08121e88);pointer-events:none;z-index:-1}
 .planet{position:absolute;width:44%;aspect-ratio:1;right:-10%;top:1%;border-radius:50%;background:radial-gradient(circle at 31% 22%,#91ceea52 0%,#2d68932a 15%,#11244574 46%,#09162677 70%);box-shadow:inset 2px 1px 6px #97ddff35,0 0 40px #42b8f312;z-index:-2;opacity:.85;transform:rotate(-20deg)}
@@ -45,6 +46,7 @@ h1{font-size:40px;line-height:1.18;letter-spacing:.02em;margin:0;font-weight:760
 .save{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;height:54px;margin-top:18px;background:linear-gradient(110deg,#f7dfac,#edbb68);color:#112439;border:0;border-radius:12px;font-size:16px;font-weight:750;box-shadow:0 8px 25px #f1cc8024}
 .save:active{transform:scale(.985)}.save svg{width:22px;height:22px}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 애니메이션 길이와 시작 지연 (초). 아래 @keyframes에서 위치, 속도, 크기와 투명도 조절. */
 .playing .rift{animation:rift 2.1s both}.playing .ship{animation:ship-flight 4.1s cubic-bezier(.25,.9,.22,1) both}.playing .landing-light{animation:beam 3.5s .9s both}.playing .landing-halo{animation:ground-glow 3.2s 1.2s both}.playing .character{animation:landing 1.12s var(--delay) cubic-bezier(.22,.82,.28,1) both}.playing .card{animation:card-in .6s 2.9s both}
 @keyframes rift{0%{opacity:0;transform:translateX(-50%) scale(.25)}25%{opacity:.9}60%{opacity:.6;transform:translateX(-50%) scale(1.13)}100%{opacity:0;transform:translateX(-50%) scale(.65)}}
 @keyframes ship-flight{0%{opacity:0;transform:translate(-50%,-80%) rotate(-18deg) scale(.15)}13%{opacity:1}27%{opacity:1;transform:translate(-50%,0) rotate(1deg) scale(1)}44%{transform:translate(-50%,5px) rotate(0deg) scale(.99)}66%{transform:translate(-50%,-2px) scale(.97);opacity:1}75%{transform:translate(-50%,-16%) rotate(-3deg) scale(.86);opacity:1}100%{transform:translate(-50%,-135%) rotate(5deg) scale(.37);opacity:0}}
@@ -52,5 +54,5 @@ h1{font-size:40px;line-height:1.18;letter-spacing:.02em;margin:0;font-weight:760
 @keyframes ground-glow{0%{opacity:0}20%,80%{opacity:.95}100%{opacity:.17}}
 @keyframes landing{0%{left:50%;bottom:56%;opacity:0;transform:translate(-50%,0) scale(.22)}18%{opacity:1}65%{left:var(--position);bottom:11%;transform:translate(-50%,0) scale(.88)}82%{left:var(--position);bottom:8%;transform:translate(-50%,calc(var(--landing) + 5px)) scale(1.035,.96)}100%{left:var(--position);bottom:8%;transform:translate(-50%,var(--landing)) scale(1);opacity:1}}
 @keyframes card-in{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-@media(max-width:370px){.page{padding-inline:14px;padding-top:12px}.logo{width:163px;height:100px}.logo img{width:244px;height:244px}.card{padding:19px 17px 18px}.hero{height:240px}.phone strong{font-size:15px}}
+@media(max-width:370px){.page{padding-inline:14px;padding-top:12px}.logo{width:108px;height:72px}.logo img{width:158px;height:158px}.card{padding:19px 17px 18px}.hero{height:240px}.phone strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.playing .rift,.playing .ship,.playing .landing-light,.playing .landing-halo{animation:none}.playing .character,.playing .card{animation:none;opacity:1}.ship{opacity:0}}
