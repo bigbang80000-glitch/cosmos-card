@@ -92,3 +92,39 @@ h1{font-size:40px;line-height:1.18;letter-spacing:.02em;margin:0;font-weight:760
 @keyframes laika-idle{0%,100%{transform:translateY(0) rotate(0) scale(1)}21%{transform:translateY(-2px) rotate(-1.3deg) scale(.997,1.012)}46%{transform:translateY(0) rotate(.8deg) scale(1.012,.99)}63%{transform:translateY(-1px) rotate(0) scale(1)}75%{transform:translateY(-4px) rotate(2deg) scale(.995,1.018)}87%{transform:translateY(0) rotate(0) scale(1.018,.985)}}
 @media(max-width:370px){.page{padding-inline:14px;padding-top:12px}.logo{width:108px;height:72px}.logo img{width:158px;height:158px}.card{padding:19px 17px 18px}.hero{height:240px}.phone strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.playing .rift,.playing .ship,.playing .ship-occupied,.playing .ship-empty,.playing .ship-flash,.playing .landing-light,.playing .landing-halo,.playing .character img{animation:none}.playing .character,.playing .card{animation:none;opacity:1}.ship{opacity:0}}
+
+
+/* 천문대 야경 배경 — 이미지 파일과 이 부분만 수정하면 배경을 교체할 수 있습니다. */
+.page{
+  --scene-height:calc(clamp(245px,39svh,343px) + 144px);
+  --parallax-x:0px;--parallax-y:0px;
+  background:linear-gradient(180deg,#071526 0%,#091b2c 49%,#060f1c 76%,#050b15 100%);
+}
+.space-bg{z-index:-2}
+.space-bg:before{
+  content:"";position:absolute;inset:0 auto auto 0;width:100%;height:var(--scene-height);
+  background:url("observatory-night.webp") center 52%/cover no-repeat;
+  filter:none;
+  transform:translate3d(var(--parallax-x),var(--parallax-y),0) scale(1.035);
+  transform-origin:center center;transition:transform .42s cubic-bezier(.22,.65,.3,1);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 81%,rgba(0,0,0,.87) 88%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 81%,rgba(0,0,0,.87) 88%,transparent 100%);
+}
+.space-bg canvas{position:absolute;top:0;left:0;width:100%;height:clamp(185px,30svh,270px);pointer-events:none}
+.hero{border-radius:0}
+.hero:after{background:linear-gradient(180deg,transparent 65%,#0713220a 86%,#08121e22)}
+.planet,.planet-orbit{display:none}
+.ring{opacity:0}
+.playing .ring{animation:landing-ring 3.9s 1.24s both}
+@keyframes landing-ring{0%{opacity:0}18%,65%{opacity:.55}100%{opacity:0}}
+.ship{filter:drop-shadow(0 5px 11px #3eb8e66b)}
+.landing-light{background:linear-gradient(180deg,#c8f7ff66,#80d6ff29 48%,#4cbbff14 90%)}
+.light-rays{opacity:.48}
+.character:after{bottom:-4px;filter:blur(3px);opacity:.67}
+.card{
+  background:linear-gradient(145deg,#172b42f5,#101c30f9 65%);
+  border:1px solid #a8cce261;
+  backdrop-filter:blur(9px);
+}
+@media(max-width:370px){.page{--scene-height:370px}}
+@media(prefers-reduced-motion:reduce){.space-bg:before{transition:none;transform:scale(1.035)}.playing .ring{animation:none}}
