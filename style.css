@@ -7,7 +7,7 @@
 .header{width:100%;display:flex;justify-content:center;align-items:center;padding:0 0 9px}
 /* 공식 로고: 원본 WebP의 투명 배경을 유지. 크기는 아래 width/height로 조절. */
 .logo{position:relative;width:122px;height:82px;overflow:visible;background:none}
-.logo img{width:178px;height:178px;max-width:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 .85px #e4f7ff) drop-shadow(0 0 2px #a9d7f07a)}
+.logo img{width:178px;height:178px;max-width:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);filter:none}
 .hero{position:relative;width:100%;height:clamp(245px,39svh,343px);isolation:isolate;overflow:hidden;border-radius:26px;margin-bottom:7px}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,#07132222 82%,#08121e88);pointer-events:none;z-index:-1}
 .planet{position:absolute;width:44%;aspect-ratio:1;right:-10%;top:1%;border-radius:50%;background:radial-gradient(circle at 31% 22%,#91ceea52 0%,#2d68932a 15%,#11244574 46%,#09162677 70%);box-shadow:inset 2px 1px 6px #97ddff35,0 0 40px #42b8f312;z-index:-2;opacity:.85;transform:rotate(-20deg)}
@@ -20,12 +20,16 @@
 .light-rays{height:100%;background:repeating-linear-gradient(88deg,transparent 0px,transparent 17px,#defaff1c 19px,transparent 22px);filter:blur(1px)}
 .landing-halo{position:absolute;left:50%;bottom:0;width:92%;height:30%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#5fd8ff2a,transparent 68%);opacity:0}
 .ship{position:absolute;top:1%;left:50%;width:61%;max-width:280px;z-index:4;transform:translate(-50%,0);filter:drop-shadow(0 4px 13px #4fbee58c);opacity:0;will-change:transform,opacity}
-.ship img{width:100%;height:auto}
+.ship{aspect-ratio:1386/1055}
+.ship img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ship-empty{opacity:0}
+.ship-occupied{opacity:1}
+.ship-flash{position:absolute;inset:2% 1% 9%;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 58%,#f4fcff 0%,#d2f9ffef 18%,#83e7ffd0 41%,#5bcafc6e 60%,transparent 75%);filter:blur(3px);mix-blend-mode:screen}
 .crew{position:absolute;inset:0;z-index:3}
 .character{position:absolute;bottom:8%;left:var(--position);width:var(--wide);height:auto;opacity:1;transform:translate(-50%,var(--landing));will-change:left,transform,opacity}
-.character img{width:100%;height:auto;filter:drop-shadow(0 3px 8px #030a19b8)}
+.character img{width:100%;height:auto;filter:drop-shadow(0 3px 8px #030a19b8);transform-origin:50% 92%}
 .character:after{content:"";position:absolute;z-index:-1;bottom:-5px;left:12%;right:12%;height:11px;border-radius:50%;background:#010612;filter:blur(4px);opacity:.6}
-.replay{position:absolute;bottom:9px;right:9px;z-index:5;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #7299bd66;background:#0b2034b9;color:#c3e6ff;box-shadow:0 3px 10px #01061040}
+.replay{position:absolute;top:9px;right:9px;z-index:5;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #7299bd66;background:#0b2034b9;color:#c3e6ff;box-shadow:0 3px 10px #01061040}
 .replay svg{width:18px;height:18px}.replay:active{background:#234967}
 .card{position:relative;width:100%;z-index:5;padding:24px 23px 22px;border:1px solid #8fbdde67;border-radius:22px;background:linear-gradient(145deg,#1d3550f0,#101c31f6 65%);box-shadow:inset 0 1px 0 #bedfff2c,0 18px 40px #0006,0 -8px 32px #3aaeff12;margin-top:0;transform:translateY(0);opacity:1}
 .card:before{content:"";position:absolute;top:0;left:11%;right:11%;height:1px;background:linear-gradient(90deg,transparent,#9ce7ffb5,transparent);box-shadow:0 0 10px 1px #45a9ff33}
@@ -46,13 +50,45 @@ h1{font-size:40px;line-height:1.18;letter-spacing:.02em;margin:0;font-weight:760
 .save{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;height:54px;margin-top:18px;background:linear-gradient(110deg,#f7dfac,#edbb68);color:#112439;border:0;border-radius:12px;font-size:16px;font-weight:750;box-shadow:0 8px 25px #f1cc8024}
 .save:active{transform:scale(.985)}.save svg{width:22px;height:22px}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* 애니메이션 길이와 시작 지연 (초). 아래 @keyframes에서 위치, 속도, 크기와 투명도 조절. */
-.playing .rift{animation:rift 2.1s both}.playing .ship{animation:ship-flight 4.1s cubic-bezier(.25,.9,.22,1) both}.playing .landing-light{animation:beam 3.5s .9s both}.playing .landing-halo{animation:ground-glow 3.2s 1.2s both}.playing .character{animation:landing 1.12s var(--delay) cubic-bezier(.22,.82,.28,1) both}.playing .card{animation:card-in .6s 2.9s both}
+/* 연출 시간표: 들어오기 → 탑승객 전송(1.65초) → 착지(1.83~4초) → 출발.
+   하선 중 아리랑호 안에 캐릭터가 중복으로 남지 않도록 빈 아리랑호 이미지로 교체한다. */
+.playing .rift{animation:rift 2.1s both}
+.playing .ship{animation:ship-flight 5.25s cubic-bezier(.25,.9,.22,1) both}
+.playing .ship-occupied{animation:crew-transfer 5.25s steps(1,end) both}
+.playing .ship-empty{animation:empty-reveal 5.25s steps(1,end) both}
+.playing .ship-flash{animation:transfer-flash .55s 1.28s both}
+.playing .landing-light{animation:beam 3.65s 1.18s both}
+.playing .landing-halo{animation:ground-glow 3.9s 1.1s both}
+.playing .character{animation:landing 1.12s var(--delay) cubic-bezier(.22,.82,.28,1) both}
+.playing .card{animation:card-in .55s 3.16s both}
+
+/* 착지 이후: 각 캐릭터별로 독립적인 작은 호흡·기울임·발랄한 움직임. */
+.playing .alpha img{animation:alpha-idle 4.4s calc(var(--delay) + 1.12s) ease-in-out infinite}
+.playing .tina img{animation:tina-idle 3.5s calc(var(--delay) + 1.12s) ease-in-out infinite}
+.playing .nuri img{animation:nuri-idle 4.8s calc(var(--delay) + 1.12s) ease-in-out infinite}
+.playing .laika img{animation:laika-idle 4.1s calc(var(--delay) + 1.12s) ease-in-out infinite}
+
 @keyframes rift{0%{opacity:0;transform:translateX(-50%) scale(.25)}25%{opacity:.9}60%{opacity:.6;transform:translateX(-50%) scale(1.13)}100%{opacity:0;transform:translateX(-50%) scale(.65)}}
-@keyframes ship-flight{0%{opacity:0;transform:translate(-50%,-80%) rotate(-18deg) scale(.15)}13%{opacity:1}27%{opacity:1;transform:translate(-50%,0) rotate(1deg) scale(1)}44%{transform:translate(-50%,5px) rotate(0deg) scale(.99)}66%{transform:translate(-50%,-2px) scale(.97);opacity:1}75%{transform:translate(-50%,-16%) rotate(-3deg) scale(.86);opacity:1}100%{transform:translate(-50%,-135%) rotate(5deg) scale(.37);opacity:0}}
-@keyframes beam{0%{opacity:0}15%,63%{opacity:1}82%{opacity:.38}100%{opacity:0}}
+@keyframes ship-flight{
+  0%{opacity:0;transform:translate(-50%,-80%) rotate(-18deg) scale(.15)}
+  12%{opacity:1}
+  23%{opacity:1;transform:translate(-50%,0) rotate(1deg) scale(1)}
+  40%{transform:translate(-50%,4px) rotate(-.5deg) scale(.995)}
+  58%{transform:translate(-50%,-3px) rotate(.6deg) scale(1)}
+  75%{transform:translate(-50%,2px) rotate(0) scale(.995);opacity:1}
+  82%{transform:translate(-50%,-2px) rotate(-1deg) scale(1);opacity:1}
+  100%{transform:translate(-50%,-140%) rotate(8deg) scale(.35);opacity:0}
+}
+@keyframes crew-transfer{0%{opacity:1}31.45%,100%{opacity:0}}
+@keyframes empty-reveal{0%{opacity:0}31.45%,100%{opacity:1}}
+@keyframes transfer-flash{0%{opacity:0;transform:scale(.75)}37%{opacity:.65}67%{opacity:1;transform:scale(1.02)}100%{opacity:0;transform:scale(1.1)}}
+@keyframes beam{0%{opacity:0}15%,65%{opacity:.9}82%{opacity:.46}100%{opacity:0}}
 @keyframes ground-glow{0%{opacity:0}20%,80%{opacity:.95}100%{opacity:.17}}
 @keyframes landing{0%{left:50%;bottom:56%;opacity:0;transform:translate(-50%,0) scale(.22)}18%{opacity:1}65%{left:var(--position);bottom:11%;transform:translate(-50%,0) scale(.88)}82%{left:var(--position);bottom:8%;transform:translate(-50%,calc(var(--landing) + 5px)) scale(1.035,.96)}100%{left:var(--position);bottom:8%;transform:translate(-50%,var(--landing)) scale(1);opacity:1}}
 @keyframes card-in{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes alpha-idle{0%,100%{transform:translateY(0) rotate(0) scale(1)}23%{transform:translateY(-2px) rotate(-1.6deg) scale(1.005,1.018)}53%{transform:translateY(0) rotate(.7deg) scale(1.012,.992)}80%{transform:translateY(-1px) rotate(.8deg)}}
+@keyframes tina-idle{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-3px) rotate(.8deg) scale(.994,1.022)}55%{transform:translateY(0) rotate(-.8deg) scale(1.012,.987)}78%{transform:translateY(-1px) rotate(-.5deg) scale(1,1.007)}}
+@keyframes nuri-idle{0%,100%{transform:translateY(0) rotate(0) scale(1)}28%{transform:translateY(-2px) rotate(1.2deg) scale(1,1.008)}52%{transform:translateY(-1px) rotate(-1.2deg)}79%{transform:translateY(-2px) rotate(.5deg) scale(1,1.008)}}
+@keyframes laika-idle{0%,100%{transform:translateY(0) rotate(0) scale(1)}21%{transform:translateY(-2px) rotate(-1.3deg) scale(.997,1.012)}46%{transform:translateY(0) rotate(.8deg) scale(1.012,.99)}63%{transform:translateY(-1px) rotate(0) scale(1)}75%{transform:translateY(-4px) rotate(2deg) scale(.995,1.018)}87%{transform:translateY(0) rotate(0) scale(1.018,.985)}}
 @media(max-width:370px){.page{padding-inline:14px;padding-top:12px}.logo{width:108px;height:72px}.logo img{width:158px;height:158px}.card{padding:19px 17px 18px}.hero{height:240px}.phone strong{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.playing .rift,.playing .ship,.playing .landing-light,.playing .landing-halo{animation:none}.playing .character,.playing .card{animation:none;opacity:1}.ship{opacity:0}}
+@media(prefers-reduced-motion:reduce){.playing .rift,.playing .ship,.playing .ship-occupied,.playing .ship-empty,.playing .ship-flash,.playing .landing-light,.playing .landing-halo,.playing .character img{animation:none}.playing .character,.playing .card{animation:none;opacity:1}.ship{opacity:0}}
