@@ -128,3 +128,36 @@ h1{font-size:40px;line-height:1.18;letter-spacing:.02em;margin:0;font-weight:760
 }
 @media(max-width:370px){.page{--scene-height:370px}}
 @media(prefers-reduced-motion:reduce){.space-bg:before{transition:none;transform:scale(1.035)}.playing .ring{animation:none}}
+
+/* v6 — 천문대 원본 전경을 재생성하지 않고 그대로 사용.
+   별하늘/건물 사진/캐릭터를 독립적으로 쌓아 실제 건물의 실루엣과 시설을 유지. */
+.page{
+  --scene-height:clamp(350px,calc(91vw + 46px),490px);
+  padding-top:12px;
+}
+.header,.logo{display:none}
+.hero{height:clamp(330px,calc(91vw + 30px),464px);margin-bottom:6px}
+.space-bg:before{
+  height:min(46vw,237px);
+  background:url("observatory-night.webp") center top/100% auto no-repeat;
+  mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%);
+  transform:translate3d(var(--parallax-x),var(--parallax-y),0) scale(1.035);
+  transform-origin:center top;
+}
+.space-bg canvas{height:clamp(105px,28vw,156px)}
+.observatory{
+  position:absolute;top:clamp(24px,7vw,36px);left:0;width:100%;
+  transform:translate3d(var(--parallax-x),var(--parallax-y),0);
+  transition:transform .42s cubic-bezier(.22,.65,.3,1);
+  -webkit-mask-image:linear-gradient(#000 0%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(#000 0%,#000 88%,transparent 100%);
+}
+.observatory img{
+  display:block;width:100%;height:auto;max-width:none;
+  /* 원본 건물 전체 보존 — 외곽의 하늘만 숨김. 기존 창호, 간판, 계단, 지붕은 그대로. */
+  clip-path:polygon(0 61.4%,4% 60%,8% 60%,11% 59%,15.5% 54.9%,5.25% 15.3%,10% 15.7%,15% 15.5%,20% 14.6%,26% 13.5%,32% 12.3%,38% 11.2%,44% 10.2%,48% 10.1%,52% 10.2%,56% 11%,60% 12.5%,65% 14.5%,70% 17.5%,75% 21.7%,80% 26.7%,85% 32%,90.4% 38%,82% 45%,82.5% 44.4%,84.5% 44.2%,88.7% 46.2%,88.8% 51.5%,92.5% 51%,94.5% 53.2%,94.6% 58%,96% 56.5%,100% 56%,100% 100%,0 100%);
+  filter:brightness(.75) contrast(1.10) saturate(.78);
+}
+@media(max-width:370px){.hero{height:clamp(315px,calc(91vw + 30px),367px)}.page{padding-top:10px}}
+@media(prefers-reduced-motion:reduce){.observatory{transition:none;transform:none}}
