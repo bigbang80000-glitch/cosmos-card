@@ -79,7 +79,7 @@ main{background:linear-gradient(180deg,#071221 0%,#0b1727 65%,#07111d 100%);box-
    <button class="crew" aria-label="누리" style="--cx:.619;--foot:.918;--w:.190;--delay:-2.8s;--tilt:-1.3deg"><img data-crew="nuri" src="cinematic-v3-nuri.webp" alt="" draggable="false"></button>
    <button class="crew" aria-label="라이카" style="--cx:.836;--foot:.920;--w:.151;--delay:-1.1s;--tilt:1.8deg"><img data-crew="laika" src="cinematic-v3-laika.webp" alt="" draggable="false"></button>
   </div>
-  <video id="film" playsinline muted preload="auto" poster="cinematic-v4-poster.webp" aria-hidden="true"><source src="cinematic-v4-flight.mp4" type="video/mp4"></video>
+  <video id="film" playsinline muted preload="auto" poster="cinematic-v5-poster.webp" aria-hidden="true"><source src="cinematic-v5-flight.mp4" type="video/mp4"></video>
   <button id="replay" class="replay" aria-label="다시 재생" title="다시 재생">
    <svg class="again" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.4 5.7M4 11V4m0 7h7"/></svg>
    <svg class="skip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5 10 7-10 7V5Zm13 0v14"/></svg>
@@ -124,7 +124,7 @@ main{background:linear-gradient(180deg,#071221 0%,#0b1727 65%,#07111d 100%);box-
  async function start(){
   const id=++runId;clearTimeout(watchdog);scene.classList.remove('ready');document.querySelector('main').classList.remove('arrived');replay.setAttribute('aria-label','건너뛰기');replay.title='건너뛰기';buttons.forEach(b=>b.tabIndex=-1);film.muted=true;
   try{film.currentTime=0}catch(e){}
-  watchdog=setTimeout(finish,21000);
+  watchdog=setTimeout(finish,30000);
   try{await film.play();if(id!==runId)film.pause()}catch(e){if(id===runId)finish();}
  }
  film.addEventListener('ended',finish);film.addEventListener('error',finish);
