@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08111f"><meta name="color-scheme" content="dark">
+<meta name="description" content="밀양아리랑우주천문대 조재익 디지털 명함">
+<title>밀양아리랑우주천문대 | 조재익</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%238fbdd8'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='5' fill='none' stroke='%23e7f4ff' stroke-width='2' transform='rotate(-28 16 16)'/%3E%3C/svg%3E">
+<style>
+:root{font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:#edf4fc;background:#040811;font-synthesis:none;-webkit-font-smoothing:antialiased;--ice:#b3d7ec;--border:#afcce525}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:flex;justify-content:center;background:radial-gradient(ellipse at 50% 16%,#142a42 0%,#08111f 36%,#040811 72%)}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #bde6ff;outline-offset:4px}button svg,a svg{width:22px;height:22px;stroke-width:1.65}a{color:inherit;text-decoration:none}
+main{width:min(100%,520px);min-height:100svh;position:relative;background:#081321;box-shadow:0 0 86px #0007}
+.scene{width:100%;aspect-ratio:1;position:relative;overflow:hidden;background:#06101d;isolation:isolate}
+.scene video,.scene .plate{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;display:block}
+.scene video{z-index:4;opacity:1;transition:opacity .35s ease;background:#06101d}
+.scene.ready video{opacity:0;pointer-events:none}
+.stage{position:absolute;inset:0;background:#081321 url("cinematic-v3-observatory.webp") center/cover;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;background:url("cinematic-v3-observatory.webp") center/cover;transform:translate(var(--bgx,0px),var(--bgy,0px)) scale(var(--bgscale,1));pointer-events:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.stage.rig-ready .crew img,.stage.rig-ready .crew::before{opacity:0;animation:none}
+.stage.rig-ready .crew{z-index:2}
+.scene:not(.ready) .crew{pointer-events:none;visibility:hidden}
+.crew{position:absolute;bottom:calc((1 - var(--foot))*100%);left:calc(var(--cx)*100%);width:calc(var(--w)*100%);transform:translateX(-50%);border:0;background:none;padding:0;z-index:1;display:grid;place-items:end center;outline-offset:4px;isolation:isolate}
+.crew::before{content:"";position:absolute;bottom:-5%;left:0;right:0;height:13%;background:radial-gradient(ellipse closest-side,#04090ec0 0%,#04090e5c 60%,transparent 100%);z-index:-1}
+.crew img{display:block;width:100%;height:auto;transform-origin:50% 98%;filter:drop-shadow(0 5px 6px #07111a35);pointer-events:none}
+.crew.react img{animation:hop .8s cubic-bezier(.25,.66,.43,1) both}
+@keyframes breath{0%,100%{transform:translateY(0) rotate(0) scale(1)}50%{transform:translateY(-1.5%) rotate(var(--tilt)) scale(1.006,.994)}}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}38%{transform:translateY(-14%) rotate(var(--tilt)) scale(1.02)}75%{transform:translateY(0) scale(1.04,.96)}}
+.scene:after{content:"";position:absolute;z-index:5;pointer-events:none;inset:70% 0 0;background:linear-gradient(transparent,#0813210b 42%,#081321 100%);opacity:.84}
+.replay{position:absolute;z-index:6;top:calc(env(safe-area-inset-top,0px) + 13px);right:14px;display:grid;place-items:center;width:42px;height:42px;background:#0715229c;backdrop-filter:blur(14px);border:1px solid #c5e0f62e;border-radius:50%;box-shadow:0 5px 16px #0003}
+.replay:hover{background:#1e344e}.replay svg{width:19px;height:19px}.replay .skip{display:none}.scene:not(.ready) .replay .again{display:none}.scene:not(.ready) .replay .skip{display:block}
+.info{position:relative;z-index:7;margin:-11px 18px 0;padding:24px 24px 22px;background:linear-gradient(145deg,#16273b 0%,#101b2c 45%,#0b1726 100%);border:1px solid var(--border);border-radius:22px;box-shadow:0 15px 35px #0004,inset 0 1px 0 #ffffff0c}
+.org{font-size:12.5px;color:#bacbdd;letter-spacing:-.025em;margin:0 0 7px;font-weight:550}.info h1{font-size:41px;line-height:1.12;letter-spacing:-.055em;margin:0 0 7px;font-weight:750;text-shadow:0 3px 16px #0001}.location{margin:0;color:#a4bed1;font-size:13.5px;letter-spacing:-.025em}.details{margin-top:19px;border-top:1px solid #aecae01c}
+.contact{min-height:66px;display:flex;align-items:center;gap:13px;border-bottom:1px solid #aecae013}.contact:last-child{border-bottom:0}
+.call{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:63px}.call .contact-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;color:#c4dfef;background:#b7dcfa0b;border:1px solid #adcfeb1d;border-radius:12px}
+.number{display:grid;gap:4px}.number small{font-size:11.5px;color:#9cb4ca}.number strong{color:#eef6fb;font-size:17px;letter-spacing:.01em;font-weight:600;font-variant-numeric:tabular-nums}
+.copy{display:grid;place-items:center;border:0;background:none;color:#9cbad0;width:40px;height:44px;border-radius:10px;flex:0 0 40px}.copy svg{width:17px;height:17px}.copy:hover{background:#b6d9f410}
+.save{height:55px;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;letter-spacing:-.03em;margin-top:14px;border:1px solid #edf6ff74;border-radius:13px;background:linear-gradient(112deg,#baD1e4 0,#e8f4fa 47%,#b5c9df 100%);box-shadow:0 6px 19px #95c8f020,inset 0 1px 0 #fff;font-weight:750;font-size:16px;color:#0a1c2e;text-align:center}.save:hover{filter:brightness(1.08)}.save:active{transform:translateY(1px)}
+.toast{pointer-events:none;position:fixed;z-index:20;bottom:calc(25px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,15px);opacity:0;background:#e0edf9;color:#102038;font-weight:600;font-size:13px;padding:11px 19px;border-radius:100px;box-shadow:0 10px 40px #0009;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{height:calc(24px + env(safe-area-inset-bottom,0px))}
+@media(min-width:850px){main{margin:26px 0;min-height:0;border:1px solid #adcce52a;border-radius:26px;overflow:hidden;align-self:flex-start}}
+@media(max-width:360px){.info{margin-inline:12px;padding:19px 19px 18px}.info h1{font-size:36px}.number strong{font-size:16px}.org{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+</style>
+</head>
+<body>
+<main>
+ <section id="scene" class="scene ready" aria-label="아리랑호의 우주 여행">
+  <div class="stage" aria-label="밀양아리랑우주천문대 야경">
+   <canvas id="crew-stage" aria-hidden="true"></canvas>
+   <button class="crew" aria-label="알파코니스" style="--cx:.155;--foot:.918;--w:.155;--delay:-.3s;--tilt:-1.5deg"><img data-crew="alpha" src="cinematic-v3-alpha.webp" alt="" draggable="false"></button>
+   <button class="crew" aria-label="티나" style="--cx:.376;--foot:.909;--w:.209;--delay:-1.8s;--tilt:1.2deg"><img data-crew="tina" src="cinematic-v3-tina.webp" alt="" draggable="false"></button>
+   <button class="crew" aria-label="누리" style="--cx:.619;--foot:.918;--w:.190;--delay:-2.8s;--tilt:-1.3deg"><img data-crew="nuri" src="cinematic-v3-nuri.webp" alt="" draggable="false"></button>
+   <button class="crew" aria-label="라이카" style="--cx:.836;--foot:.920;--w:.151;--delay:-1.1s;--tilt:1.8deg"><img data-crew="laika" src="cinematic-v3-laika.webp" alt="" draggable="false"></button>
+  </div>
+  <video id="film" playsinline muted preload="auto" poster="cinematic-v3-poster.webp" aria-hidden="true"><source src="cinematic-v3-arrival.mp4" type="video/mp4"></video>
+  <button id="replay" class="replay" aria-label="다시 재생" title="다시 재생">
+   <svg class="again" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.4 5.7M4 11V4m0 7h7"/></svg>
+   <svg class="skip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5 10 7-10 7V5Zm13 0v14"/></svg>
+  </button>
+ </section>
+ <section class="info" aria-label="연락처">
+  <p class="org">밀양문화관광재단 · 우주천문팀</p>
+  <h1>조재익</h1>
+  <p class="location">밀양아리랑우주천문대</p>
+  <div class="details">
+   <div class="contact">
+    <a class="call" href="tel:0553594590">
+     <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18m-11 0v2h4v-2"/></svg></span>
+     <span class="number"><small>업무번호</small><strong>055-359-4590</strong></span>
+    </a>
+    <button class="copy" type="button" data-number="055-359-4590" aria-label="업무번호 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg></button>
+   </div>
+   <div class="contact">
+    <a class="call" href="tel:01094377737">
+     <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 6h4m-3 12h2"/></svg></span>
+     <span class="number"><small>개인번호</small><strong>010-9437-7737</strong></span>
+    </a>
+    <button class="copy" type="button" data-number="010-9437-7737" aria-label="개인번호 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg></button>
+   </div>
+  </div>
+  <a class="save" href="cinematic-v3-contact.vcf" download="조재익.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.3"/><path d="M2 20v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2m3-12v6m-3-3h6"/></svg> 연락처 저장</a>
+ </section>
+ <footer aria-hidden="true"></footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="cinematic-v3-rig.js"></script>
+<script>
+(()=>{
+ const scene=document.getElementById('scene'), film=document.getElementById('film'), replay=document.getElementById('replay'), toast=document.getElementById('toast');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const stage=scene.querySelector('.stage'), canvas=document.getElementById('crew-stage'), ctx=canvas.getContext('2d');
+ const R=window.CosmosRig, buttons=[...stage.querySelectorAll('.crew')];
+ let timer,watchdog,runId=0,stageEpoch=performance.now(),rigs=[],ready=false,visible=true,frame=0,lastDraw=0;
+ let dx=0,dy=0,targetX=0,targetY=0,baseTilt,events={};
+ const now=()=>3.6+(performance.now()-stageEpoch)/1000;
+ function finish(){runId++;clearTimeout(watchdog);film.pause();if(!scene.classList.contains('ready'))stageEpoch=performance.now();scene.classList.add('ready');replay.setAttribute('aria-label','다시 재생');replay.title='다시 재생'; buttons.forEach(b=>b.tabIndex=0);requestDraw();}
+ async function start(){
+  const id=++runId;clearTimeout(watchdog);scene.classList.remove('ready');replay.setAttribute('aria-label','건너뛰기');replay.title='건너뛰기';buttons.forEach(b=>b.tabIndex=-1);film.muted=true;
+  try{film.currentTime=0}catch(e){}
+  watchdog=setTimeout(finish,16000);
+  try{await film.play();if(id!==runId)film.pause()}catch(e){if(id===runId)finish();}
+ }
+ film.addEventListener('ended',finish);film.addEventListener('error',finish);
+ film.addEventListener('timeupdate',()=>{if(film.duration&&film.currentTime>=film.duration-.035)finish()});
+ replay.addEventListener('click',()=>scene.classList.contains('ready')?start():finish());
+ function react(name){events[name]=now();requestDraw()}
+ buttons.forEach(b=>b.addEventListener('click',()=>{if(ready){react(b.querySelector('img').dataset.crew)}else if(!reduced){b.classList.remove('react');void b.offsetWidth;b.classList.add('react');setTimeout(()=>b.classList.remove('react'),820)}}));
+ document.querySelector('.save').addEventListener('click',()=>{if(ready)react('nuri')});
+ function requestDraw(){if(ready&&visible&&!document.hidden&&scene.classList.contains('ready')&&!frame)frame=requestAnimationFrame(draw)}
+ function draw(ts){
+  frame=0;if(!ready||!visible||document.hidden||!scene.classList.contains('ready'))return;
+  if(ts-lastDraw<45){requestDraw();return}lastDraw=ts;
+  const size=stage.clientWidth;if(size<1){requestDraw();return}
+  const n=Math.round(Math.min(780,size*Math.min(window.devicePixelRatio||1,1.65)));
+  if(canvas.width!==n||canvas.height!==n){canvas.width=n;canvas.height=n}
+  ctx.setTransform(n,0,0,n,0,0);ctx.clearRect(0,0,1,1);
+  dx+=(targetX-dx)*.115;dy+=(targetY-dy)*.115;
+  const t=now(),active=!reduced;
+  stage.style.setProperty('--bgx',(-dx*1.7).toFixed(2)+'px');
+  stage.style.setProperty('--bgy',(-dy*1.7).toFixed(2)+'px');
+  stage.style.setProperty('--bgscale',(1+Math.min(1,Math.abs(dx)+Math.abs(dy))*.012).toFixed(4));
+  rigs.forEach((rig,i)=>{
+    const p=R.P[i],pose=R.pose(p.name,t,events[p.name]??-99,active);
+    const x=p.cx+dx*.004*(.8+i*.1),foot=p.foot+dy*.003;
+    R.shadow(ctx,x,foot+.002,p.w*.82,.67-(pose.hop||0)*2);
+    R.paint(ctx,rig,x,foot,p.w,pose);
+  });
+  requestDraw();
+ }
+ async function initRig(){
+  if(!R||!ctx||reduced)return;
+  try{
+   const ims=buttons.map(b=>b.querySelector('img'));
+   await Promise.all(ims.map(im=>im.complete&&im.naturalWidth?Promise.resolve():im.decode()));
+   function makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+   const size=stage.clientWidth;
+   rigs=R.P.map(p=>R.makeRig(ims.find(im=>im.dataset.crew===p.name),p.name,makeCanvas,Math.max(110,Math.min(164,Math.round(size*p.w*1.65)))));
+   ready=true;stage.classList.add('rig-ready');requestDraw();
+  }catch(e){console.warn('Character animation unavailable; using still images.',e);}
+ }
+ function pointer(e){if(reduced||!scene.classList.contains('ready'))return;const q=stage.getBoundingClientRect();targetX=R?.clamp((e.clientX-q.left)/q.width*2-1,-1,1)||0;targetY=R?.clamp((e.clientY-q.top)/q.height*2-1,-1,1)||0}
+ stage.addEventListener('pointermove',pointer,{passive:true});stage.addEventListener('pointerleave',()=>{targetX=0;targetY=0});
+ stage.addEventListener('pointercancel',()=>{targetX=0;targetY=0});
+ if(!reduced&&R)window.addEventListener('deviceorientation',e=>{if(e.beta===null||e.gamma===null)return;if(!baseTilt)baseTilt=[e.beta,e.gamma];targetX=R.clamp((e.gamma-baseTilt[1])/20,-1,1);targetY=R.clamp((e.beta-baseTilt[0])/25,-1,1)},{passive:true});
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;requestDraw()}).observe(scene);
+ document.addEventListener('visibilitychange',requestDraw);window.addEventListener('resize',requestDraw);
+ initRig();if(!reduced)start();
+ function message(s){clearTimeout(timer);toast.textContent=s;toast.classList.add('show');timer=setTimeout(()=>toast.classList.remove('show'),1700)}
+ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.number);message('전화번호 복사 완료')}
+  catch(e){const i=document.createElement('textarea');i.value=b.dataset.number;i.style.position='fixed';i.style.opacity='0';document.body.appendChild(i);i.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}i.remove();message(ok?'전화번호 복사 완료':'복사할 수 없습니다')}
+ }));
+})();
+</script>
+</body></html>
